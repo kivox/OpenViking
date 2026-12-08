@@ -1328,7 +1328,7 @@ class VolatileIndex(LocalIndex):
         index_config_dict = meta.get_build_index_dict()
         version_int = int(time.time_ns())
         index_config_dict["VectorIndex"]["ElementCount"] = len(cands_list)
-        index_config_dict["VectorIndex"]["MaxElementCount"] = len(cands_list)
+        index_config_dict["VectorIndex"]["MaxElementCount"] = len(cands_list) * 3
         index_config_dict["UpdateTimeStamp"] = version_int
         index_config_json = json.dumps(index_config_dict)
 
@@ -1490,7 +1490,7 @@ class PersistentIndex(LocalIndex):
         version_str = str(version_int)
         index_config_dict = meta.get_build_index_dict()
         index_config_dict["VectorIndex"]["ElementCount"] = len(cands_list)
-        index_config_dict["VectorIndex"]["MaxElementCount"] = len(cands_list)
+        index_config_dict["VectorIndex"]["MaxElementCount"] = len(cands_list) * 3
         index_config_dict["UpdateTimeStamp"] = version_int
         index_config_json = json.dumps(index_config_dict)
 
